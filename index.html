@@ -1,36 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
   </head>
   <body>
     <button onclick="subscribe()">Subscribe</button>
 
     <script>
-      function urlBase64ToUint8Array(base64String) {
-        const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
-        const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
-        const rawData = window.atob(base64);
-        const outputArray = new Uint8Array(rawData.length);
-        for (let i = 0; i < rawData.length; ++i) {
-          outputArray[i] = rawData.charCodeAt(i);
-        }
-        return outputArray;
-      }
-
       async function subscribe() {
         let sw = await navigator.serviceWorker.ready;
-        // Use the same VAPID public key as the server (webpush.js)
-        const applicationServerKey = urlBase64ToUint8Array(
-          'BKQoguUCWpF_7sTuJUEVn5QgC3qXzfjZNx_MNbPlLpAwEjdxh8XJSYHcJpCJGqkF8Um-dtsl2psrI9d5BjT5KQI'
-        );
-
         let push = await sw.pushManager.subscribe({
           userVisibleOnly: true,
-          applicationServerKey
+          applicationServerKey:
+            'BKQoguUCWpF_7sTuJUEVn5QgC3qXzfjZNx_MNbPlLpAwEjdxh8XJSYHcJpCJGqkF8Um-dtsl2psrI9d5BjT5KQI'
         });
         console.log(JSON.stringify(push));
       }
@@ -42,5 +26,6 @@
         });
       }
     </script>
-  </body>
-</html>
+  
+
+</body></html>
