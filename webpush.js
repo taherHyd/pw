@@ -2,10 +2,11 @@ const webpush = require('web-push');
 
 // VAPID keys should only be generated only once.
 const vapidKeys = {
-  publicKey:
-    'BBZY7Q3KEtZArAAWMLi_qzWHbH4vAoqPpIXnRhmlUaw0PVs1Kt_2fgLhuaVI5i8MWASBKx3d6W6UoH2U3qChw9U',
-  privateKey: 'CZtf_JUxmXkCKbzwaKedPPO9BFC99U2rk-GUYDbYAa8'
-};
+  publicKey: 'BPcEtW42x8Sy_HzfgqbaCQ6B4bQxI-zGGfHPdhhcP4dVGv-xW_dHj9AYSW_-joAZ4TxCKr55wcp_zY_NicZK4_4',
+  privateKey: '6arVJIA292Rq3oWcV8bYdECGbJHmfNAAuo3EzTO8Pco'
+}
+//console.log(vapidKeys);
+
 
 webpush.setVapidDetails(
   'mailto:example@yourdomain.org',
@@ -14,12 +15,6 @@ webpush.setVapidDetails(
 );
 
 // This is the same output of calling JSON.stringify on a PushSubscription
-const pushSubscription = {
-  endpoint: '.....',
-  keys: {
-    auth: '.....',
-    p256dh: '.....'
-  }
-};
+const pushSubscription = {"endpoint":"https://fcm.googleapis.com/wp/cL_jGdn54mY:APA91bFQRDr3NOkW9I3DcGDBqim3dSApOohX4vi8mk1nf8PrHQnY2WRaA1ydDse0m9UAHa7BgYntJh5Hc9Qy94DL1hp2PKLq9XFg0_rMlqqzLdP8y2NVoa-qmvzN-7ye1O8gqVILI0Y0","expirationTime":null,"keys":{"p256dh":"BCEyKTeHLGgicQjxNViKNZrWWK81JZSqOPr72gG2XRco6I6rQDgPypSugmoW7YtiWtv1Khna1CKMVwINFIUHJtg","auth":"wBhbFJisdBoyIzsI0o2tAg"}}
 
 webpush.sendNotification(pushSubscription, 'Your Push Payload Text');
